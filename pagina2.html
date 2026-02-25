@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>Agenda - Pipeline de Dados Big Data PE</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            background-color: #F7FAFC; /* Fundo claro para slides de conteúdo */
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-sizing: border-box;
+            background-image: url("https://page.gensparksite.com/slides_images/020c795e10a55e0d2410d5451b759c4d.png"); /* Textura sutil */
+        }
+
+        /* Header Institucional */
+        .header-bar {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: #162347; /* Azul marinho PCAD */
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        .header-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text-bold {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text-light {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .header-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: #FFD100; /* Amarelo destaque */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 60px;
+        }
+
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #162347;
+            margin-bottom: 30px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 6px solid #E87722; /* Laranja destaque */
+        }
+
+        .agenda-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 60px;
+            padding: 0 20px;
+        }
+
+        .agenda-item {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-left: 4px solid transparent;
+        }
+
+        .agenda-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #0095DA; /* Azul claro destaque */
+        }
+
+        .item-number {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            color: #E2E8F0;
+            margin-right: 15px;
+            min-width: 40px;
+        }
+
+        .item-icon-box {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .bg-blue { background-color: #0095DA; }
+        .bg-orange { background-color: #E87722; }
+        .bg-green { background-color: #009B3A; }
+        .bg-red { background-color: #C8102E; }
+        .bg-purple { background-color: #6B46C1; }
+        .bg-yellow { background-color: #D69E2E; } /* Amarelo mais escuro para contraste */
+        .bg-teal { background-color: #319795; }
+        .bg-indigo { background-color: #5A67D8; }
+        .bg-pink { background-color: #D53F8C; }
+        .bg-gray { background-color: #718096; }
+
+        .item-text {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            font-size: 18px;
+            color: #2D3748;
+        }
+
+        /* Rodapé com barra colorida */
+        .footer-strip {
+            height: 8px;
+            display: flex;
+            width: 100%;
+        }
+
+        .strip-segment { flex: 1; }
+        .color-blue { background-color: #0095DA; }
+        .color-yellow { background-color: #FFD100; }
+        .color-green { background-color: #009B3A; }
+        .color-red { background-color: #C8102E; }
+
+        .footer-info {
+            height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: white;
+            font-size: 12px;
+            color: #718096;
+            border-top: 1px solid #E2E8F0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header-bar">
+<div class="header-logo-area">
+<div class="flex flex-col border-r border-blue-400 pr-4 mr-4">
+<span class="logo-text-bold">BIG DATA PE</span>
+</div>
+<div class="flex flex-col">
+<span class="logo-text-light">Governo de Pernambuco</span>
+</div>
+</div>
+<div class="header-title">
+                PCAD 2.0
+            </div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<h1 class="page-title">Agenda</h1>
+<div class="agenda-grid">
+<!-- Item 1 -->
+<div class="agenda-item">
+<div class="item-number">01</div>
+<div class="item-icon-box bg-blue">
+<i class="fas fa-info-circle"></i>
+</div>
+<p class="item-text">Introdução ao Pipeline de Dados</p>
+</div>
+<!-- Item 2 -->
+<div class="agenda-item">
+<div class="item-number">02</div>
+<div class="item-icon-box bg-orange">
+<i class="fas fa-users"></i>
+</div>
+<p class="item-text">Perfis de Usuários</p>
+</div>
+<!-- Item 3 -->
+<div class="agenda-item">
+<div class="item-number">03</div>
+<div class="item-icon-box bg-green">
+<i class="fas fa-sign-in-alt"></i>
+</div>
+<p class="item-text">Acesso à Plataforma</p>
+</div>
+<!-- Item 4 -->
+<div class="agenda-item">
+<div class="item-number">04</div>
+<div class="item-icon-box bg-purple">
+<i class="fab fa-python"></i>
+</div>
+<p class="item-text">Área de Desenvolvimento (JupyterHub)</p>
+</div>
+<!-- Item 5 -->
+<div class="agenda-item">
+<div class="item-number">05</div>
+<div class="item-icon-box bg-red">
+<i class="fas fa-calendar-alt"></i>
+</div>
+<p class="item-text">Agendamentos de Pipelines</p>
+</div>
+<!-- Item 6 -->
+<div class="agenda-item">
+<div class="item-number">06</div>
+<div class="item-icon-box bg-teal">
+<i class="fas fa-database"></i>
+</div>
+<p class="item-text">Ingestão e Consumo (Admin)</p>
+</div>
+<!-- Item 7 -->
+<div class="agenda-item">
+<div class="item-number">07</div>
+<div class="item-icon-box bg-indigo">
+<i class="fas fa-tasks"></i>
+</div>
+<p class="item-text">Gerenciamento de Pipelines (Admin)</p>
+</div>
+<!-- Item 8 -->
+<div class="agenda-item">
+<div class="item-number">08</div>
+<div class="item-icon-box bg-pink">
+<i class="fas fa-user-lock"></i>
+</div>
+<p class="item-text">Liberação de Acesso</p>
+</div>
+<!-- Item 9 -->
+<div class="agenda-item">
+<div class="item-number">09</div>
+<div class="item-icon-box bg-yellow">
+<i class="fas fa-file-code"></i>
+</div>
+<p class="item-text">Novo Conjunto — Tipo Pipeline (Metadados)</p>
+</div>
+<!-- Item 10 -->
+<div class="agenda-item">
+<div class="item-number">10</div>
+<div class="item-icon-box bg-gray">
+<i class="fas fa-project-diagram"></i>
+</div>
+<p class="item-text">Fluxo Completo + Suporte</p>
+</div>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="footer-info">
+<p>Pipeline de Dados | Big Data PE v2.0</p>
+<p>02/2026</p>
+</div>
+<!-- Footer Strip -->
+<div class="footer-strip">
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+</div>
+</div>
+</body>
+</html>

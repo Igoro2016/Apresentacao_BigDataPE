@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>Novo Conjunto - Tipo Pipeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            background-color: #F7FAFC;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-sizing: border-box;
+            background-image: url("https://page.gensparksite.com/slides_images/020c795e10a55e0d2410d5451b759c4d.png");
+        }
+
+        /* Header Institucional */
+        .header-bar {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: #162347;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        .header-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text-bold {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text-light {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .header-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: #FFD100;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 60px;
+        }
+
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #162347;
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 6px solid #E87722;
+        }
+
+        .content-layout {
+            display: flex;
+            gap: 30px;
+            height: 100%;
+        }
+
+        /* Coluna Esquerda: Explicação + Código */
+        .left-column {
+            flex: 0 0 45%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 4px solid #0095DA;
+        }
+
+        .info-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #2D3748;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-text {
+            font-size: 14px;
+            color: #4A5568;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .code-container {
+            background-color: #1E293B;
+            border-radius: 12px;
+            padding: 20px;
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+        }
+
+        .code-title {
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            color: #94A3B8;
+            font-weight: 500;
+        }
+
+        .code-badge {
+            background-color: #E87722;
+            color: white;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .code-block {
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            color: #E2E8F0;
+            line-height: 1.6;
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        .json-key { color: #60A5FA; } /* Azul claro */
+        .json-string { color: #A7F3D0; } /* Verde claro */
+        .json-bool { color: #FDBA74; } /* Laranja claro */
+        .json-bracket { color: #CBD5E1; } /* Cinza claro */
+
+        /* Coluna Direita: Tabela de Metadados */
+        .right-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 6px solid #E87722;
+        }
+
+        .table-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: #2D3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .metadata-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .metadata-table th {
+            text-align: left;
+            background-color: #F8FAFC;
+            color: #475569;
+            font-weight: 700;
+            padding: 12px 15px;
+            border-bottom: 2px solid #E2E8F0;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        .metadata-table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #EDF2F7;
+            color: #4A5568;
+            vertical-align: top;
+        }
+
+        .metadata-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .field-name {
+            font-family: 'Fira Code', monospace;
+            color: #C8102E; /* Vermelho */
+            font-weight: 500;
+            background-color: #FFF5F5;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .field-type {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            background-color: #EBF8FF;
+            color: #0095DA;
+        }
+
+        .field-desc {
+            line-height: 1.4;
+        }
+
+        .required-mark {
+            color: #C8102E;
+            font-weight: bold;
+            margin-left: 2px;
+        }
+
+        /* Rodapé com barra colorida */
+        .footer-strip {
+            height: 8px;
+            display: flex;
+            width: 100%;
+        }
+
+        .strip-segment { flex: 1; }
+        .color-blue { background-color: #0095DA; }
+        .color-yellow { background-color: #FFD100; }
+        .color-green { background-color: #009B3A; }
+        .color-red { background-color: #C8102E; }
+
+        .footer-info {
+            height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: white;
+            font-size: 12px;
+            color: #718096;
+            border-top: 1px solid #E2E8F0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header-bar">
+<div class="header-logo-area">
+<div class="flex flex-col border-r border-blue-400 pr-4 mr-4">
+<span class="logo-text-bold">BIG DATA PE</span>
+</div>
+<div class="flex flex-col">
+<span class="logo-text-light">Governo de Pernambuco</span>
+</div>
+</div>
+<div class="header-title">
+                PCAD 2.0
+            </div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<h1 class="page-title">Novo Conjunto - Tipo Pipeline</h1>
+<div class="content-layout">
+<!-- Coluna Esquerda -->
+<div class="left-column">
+<!-- Info Card -->
+<div class="info-card">
+<div class="info-title">
+<i class="fas fa-magic text-blue-500"></i>
+                            Ingestão Automatizada
+                        </div>
+<p class="info-text">
+                            A opção de ingestão "Pipeline" permite que um script Python manipule e popule diretamente o conjunto de dados. A estrutura dos dados é definida através de um arquivo de metadados em formato JSON.
+                        </p>
+</div>
+<!-- Code Block -->
+<div class="code-container">
+<div class="code-header">
+<span class="code-title">exemplo_metadados.json</span>
+<span class="code-badge">JSON</span>
+</div>
+<pre class="code-block">
+<span class="json-bracket">[</span>
+  <span class="json-bracket">{</span>
+    <span class="json-key">"campo"</span>: <span class="json-string">"id_usuario"</span>,
+    <span class="json-key">"descricao"</span>: <span class="json-string">"Identificador único"</span>,
+    <span class="json-key">"tipo"</span>: <span class="json-string">"NUMERO"</span>,
+    <span class="json-key">"chave"</span>: <span class="json-bool">true</span>,
+    <span class="json-key">"categoriaLGPD"</span>: <span class="json-string">"COMUM"</span>
+  <span class="json-bracket">}</span>,
+  <span class="json-bracket">{</span>
+    <span class="json-key">"campo"</span>: <span class="json-string">"data_cadastro"</span>,
+    <span class="json-key">"tipo"</span>: <span class="json-string">"DATA"</span>,
+    <span class="json-key">"mascara"</span>: <span class="json-string">"dd/MM/yyyy"</span>,
+    <span class="json-key">"data"</span>: <span class="json-bool">true</span>
+  <span class="json-bracket">}</span>
+<span class="json-bracket">]</span></pre>
+</div>
+</div>
+<!-- Coluna Direita -->
+<div class="right-column">
+<div class="table-title">
+<i class="fas fa-table text-orange-500"></i>
+                        Estrutura do Arquivo JSON
+                    </div>
+<table class="metadata-table">
+<thead>
+<tr>
+<th style="width: 25%">Campo JSON</th>
+<th style="width: 20%">Obrigatório</th>
+<th>Descrição e Valores Aceitos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="field-name">campo</span></td>
+<td class="text-center"><i class="fas fa-check-circle text-green-500"></i> Sim</td>
+<td class="field-desc">Nome técnico da coluna no banco de dados. Deve ser único e sem caracteres especiais.</td>
+</tr>
+<tr>
+<td><span class="field-name">tipo</span></td>
+<td class="text-center"><i class="fas fa-check-circle text-green-500"></i> Sim</td>
+<td class="field-desc">Tipo de dado da coluna. Valores aceitos: <span class="field-type">TEXTO</span>, <span class="field-type">NUMERO</span>, <span class="field-type">DATA</span>.</td>
+</tr>
+<tr>
+<td><span class="field-name">descricao</span></td>
+<td class="text-center text-gray-400"><i class="fas fa-minus-circle"></i> Não</td>
+<td class="field-desc">Texto explicativo sobre o conteúdo da coluna para facilitar o entendimento (dicionário de dados).</td>
+</tr>
+<tr>
+<td><span class="field-name">chave</span></td>
+<td class="text-center text-gray-400"><i class="fas fa-minus-circle"></i> Não</td>
+<td class="field-desc">Booleano (true/false). Indica se o campo faz parte da chave primária do conjunto.</td>
+</tr>
+<tr>
+<td><span class="field-name">categoriaLGPD</span></td>
+<td class="text-center text-gray-400"><i class="fas fa-minus-circle"></i> Não</td>
+<td class="field-desc">Classificação de sensibilidade: <span class="field-type">CADASTRAL</span>, <span class="field-type">SENSIVEL</span> ou <span class="field-type">COMUM</span>.</td>
+</tr>
+<tr>
+<td><span class="field-name">mascara</span></td>
+<td class="text-center text-gray-400"><i class="fas fa-minus-circle"></i> Não</td>
+<td class="field-desc">Formato de exibição para campos do tipo DATA (ex: "dd/MM/yyyy HH:mm").</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="footer-info">
+<p>Pipeline de Dados | Big Data PE v2.0</p>
+<p>02/2026</p>
+</div>
+<!-- Footer Strip -->
+<div class="footer-strip">
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+</div>
+</div>
+</body>
+</html>

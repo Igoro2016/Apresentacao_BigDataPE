@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>Histórico de Execuções</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            background-color: #F7FAFC;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-sizing: border-box;
+            background-image: url("https://page.gensparksite.com/slides_images/020c795e10a55e0d2410d5451b759c4d.png");
+        }
+
+        /* Header Institucional */
+        .header-bar {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: #162347;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        .header-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text-bold {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text-light {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .header-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: #FFD100;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 60px;
+        }
+
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #162347;
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 6px solid #E87722;
+        }
+
+        .content-layout {
+            display: flex;
+            gap: 30px;
+            height: 100%;
+        }
+
+        /* Coluna Esquerda: Informações e Contexto */
+        .left-column {
+            flex: 0 0 32%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 5px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-blue { border-top-color: #0095DA; }
+        .card-orange { border-top-color: #E87722; }
+
+        .info-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 12px;
+        }
+
+        .info-icon {
+            font-size: 24px;
+        }
+        
+        .text-blue-custom { color: #0095DA; }
+        .text-orange-custom { color: #E87722; }
+
+        .info-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #2D3748;
+        }
+
+        .info-text {
+            font-size: 14px;
+            color: #4A5568;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .bg-icon {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            font-size: 100px;
+            opacity: 0.05;
+        }
+
+        /* Coluna Direita: Tabela de Histórico */
+        .right-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 12px;
+            padding: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .table-header-panel {
+            padding: 20px 25px;
+            border-bottom: 1px solid #E2E8F0;
+            background-color: #F8FAFC;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #162347;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .history-table-wrapper {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .history-table th {
+            text-align: left;
+            background-color: #EDF2F7;
+            color: #4A5568;
+            font-weight: 700;
+            padding: 15px 20px;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #CBD5E0;
+        }
+
+        .history-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #EDF2F7;
+            color: #2D3748;
+            vertical-align: middle;
+        }
+
+        .history-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .history-table tr:hover {
+            background-color: #F7FAFC;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-success {
+            background-color: #DEF7EC;
+            color: #03543F;
+        }
+
+        .status-error {
+            background-color: #FDE8E8;
+            color: #9B1C1C;
+        }
+
+        .script-name {
+            font-family: 'Fira Code', monospace;
+            color: #4A5568;
+            font-size: 12px;
+            background-color: #EDF2F7;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .date-text {
+            color: #718096;
+            font-weight: 500;
+        }
+
+        /* Rodapé com barra colorida */
+        .footer-strip {
+            height: 8px;
+            display: flex;
+            width: 100%;
+        }
+
+        .strip-segment { flex: 1; }
+        .color-blue { background-color: #0095DA; }
+        .color-yellow { background-color: #FFD100; }
+        .color-green { background-color: #009B3A; }
+        .color-red { background-color: #C8102E; }
+
+        .footer-info {
+            height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: white;
+            font-size: 12px;
+            color: #718096;
+            border-top: 1px solid #E2E8F0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header-bar">
+<div class="header-logo-area">
+<div class="flex flex-col border-r border-blue-400 pr-4 mr-4">
+<span class="logo-text-bold">BIG DATA PE</span>
+</div>
+<div class="flex flex-col">
+<span class="logo-text-light">Governo de Pernambuco</span>
+</div>
+</div>
+<div class="header-title">
+                PCAD 2.0
+            </div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<h1 class="page-title">Histórico de Execuções</h1>
+<div class="content-layout">
+<!-- Coluna Esquerda: Contexto -->
+<div class="left-column">
+<!-- Card 1: Rastreabilidade -->
+<div class="info-card card-blue">
+<div class="info-header">
+<i class="fas fa-search-location info-icon text-blue-custom"></i>
+<h3 class="info-title">Rastreabilidade Total</h3>
+</div>
+<p class="info-text">
+                            A plataforma mantém um registro vitalício de todas as execuções. A tela de edição de cada conjunto exibe o histórico completo, permitindo identificar rapidamente quando e como os dados foram atualizados.
+                        </p>
+<i class="fas fa-history bg-icon text-blue-custom"></i>
+</div>
+<!-- Card 2: Auditoria -->
+<div class="info-card card-orange">
+<div class="info-header">
+<i class="fas fa-clipboard-check info-icon text-orange-custom"></i>
+<h3 class="info-title">Auditoria e Correção</h3>
+</div>
+<p class="info-text">
+                            Logs detalhados de erros facilitam o diagnóstico de falhas (ex: conexões perdidas, mudanças na origem) e apoiam o reprocessamento imediato dos dados para garantir a consistência.
+                        </p>
+<i class="fas fa-shield-alt bg-icon text-orange-custom"></i>
+</div>
+</div>
+<!-- Coluna Direita: Tabela -->
+<div class="right-column">
+<div class="table-header-panel">
+<div class="table-title">
+<i class="fas fa-list-alt text-gray-500"></i>
+                            Log de Execuções Recentes
+                        </div>
+<div class="text-sm text-gray-500">
+<i class="fas fa-filter mr-1"></i> Filtrando por: Últimos 30 dias
+                        </div>
+</div>
+<div class="history-table-wrapper">
+<table class="history-table">
+<thead>
+<tr>
+<th width="18%">Data/Hora</th>
+<th width="22%">Script Responsável</th>
+<th width="15%">Status</th>
+<th width="12%">Linhas</th>
+<th>Mensagem de Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<div class="date-text">25/02/2026</div>
+<div class="text-xs text-gray-400">08:00:03</div>
+</td>
+<td><span class="script-name">ingestao_vacinas.py</span></td>
+<td>
+<span class="status-badge status-success">
+<i class="fas fa-check-circle"></i> Sucesso
+                                        </span>
+</td>
+<td class="font-mono font-bold text-gray-600">15.420</td>
+<td class="text-gray-500">Carga incremental realizada com sucesso. Novos registros inseridos.</td>
+</tr>
+<tr>
+<td>
+<div class="date-text">24/02/2026</div>
+<div class="text-xs text-gray-400">08:00:01</div>
+</td>
+<td><span class="script-name">ingestao_vacinas.py</span></td>
+<td>
+<span class="status-badge status-error">
+<i class="fas fa-times-circle"></i> Erro
+                                        </span>
+</td>
+<td class="font-mono font-bold text-gray-600">0</td>
+<td class="text-red-600 font-medium">Falha de conexão: Timeout ao tentar acessar API do Ministério.</td>
+</tr>
+<tr>
+<td>
+<div class="date-text">23/02/2026</div>
+<div class="text-xs text-gray-400">08:00:04</div>
+</td>
+<td><span class="script-name">ingestao_vacinas.py</span></td>
+<td>
+<span class="status-badge status-success">
+<i class="fas fa-check-circle"></i> Sucesso
+                                        </span>
+</td>
+<td class="font-mono font-bold text-gray-600">14.980</td>
+<td class="text-gray-500">Carga incremental realizada com sucesso.</td>
+</tr>
+<tr>
+<td>
+<div class="date-text">23/02/2026</div>
+<div class="text-xs text-gray-400">06:30:00</div>
+</td>
+<td><span class="script-name">etl_educacao_censo.py</span></td>
+<td>
+<span class="status-badge status-success">
+<i class="fas fa-check-circle"></i> Sucesso
+                                        </span>
+</td>
+<td class="font-mono font-bold text-gray-600">850.112</td>
+<td class="text-gray-500">Processamento full load concluído. Tabela recriada.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="footer-info">
+<p>Pipeline de Dados | Big Data PE v2.0</p>
+<p>02/2026</p>
+</div>
+<!-- Footer Strip -->
+<div class="footer-strip">
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+</div>
+</div>
+</body>
+</html>

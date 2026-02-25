@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>Introdução ao Pipeline de Dados</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            background-color: #F7FAFC;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-sizing: border-box;
+            background-image: url("https://page.gensparksite.com/slides_images/020c795e10a55e0d2410d5451b759c4d.png");
+        }
+
+        /* Header Institucional */
+        .header-bar {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: #162347;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        .header-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text-bold {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text-light {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .header-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: #FFD100;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 60px;
+        }
+
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #162347;
+            margin-bottom: 30px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 6px solid #E87722;
+        }
+
+        .content-layout {
+            display: flex;
+            gap: 40px;
+            height: 100%;
+        }
+
+        /* Coluna da Esquerda - Definição */
+        .definition-column {
+            flex: 0 0 35%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .definition-card {
+            background-color: #162347;
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .definition-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: #FFD100;
+            margin-bottom: 20px;
+            z-index: 10;
+        }
+
+        .definition-text {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #E2E8F0;
+            z-index: 10;
+        }
+
+        .card-decoration {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 150px;
+            color: rgba(255, 255, 255, 0.05);
+            z-index: 1;
+        }
+
+        /* Coluna da Direita - Benefícios */
+        .benefits-column {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .benefit-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            border-top: 5px solid;
+            position: relative;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-blue { border-color: #0095DA; }
+        .card-green { border-color: #009B3A; }
+        .card-red { border-color: #C8102E; }
+        .card-orange { border-color: #E87722; }
+
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .icon-blue { background-color: #0095DA; }
+        .icon-green { background-color: #009B3A; }
+        .icon-red { background-color: #C8102E; }
+        .icon-orange { background-color: #E87722; }
+
+        .benefit-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #2D3748;
+            margin-bottom: 10px;
+        }
+
+        .benefit-desc {
+            font-size: 14px;
+            color: #718096;
+            line-height: 1.5;
+        }
+
+        /* Rodapé com barra colorida */
+        .footer-strip {
+            height: 8px;
+            display: flex;
+            width: 100%;
+        }
+
+        .strip-segment { flex: 1; }
+        .color-blue { background-color: #0095DA; }
+        .color-yellow { background-color: #FFD100; }
+        .color-green { background-color: #009B3A; }
+        .color-red { background-color: #C8102E; }
+
+        .footer-info {
+            height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: white;
+            font-size: 12px;
+            color: #718096;
+            border-top: 1px solid #E2E8F0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header-bar">
+<div class="header-logo-area">
+<div class="flex flex-col border-r border-blue-400 pr-4 mr-4">
+<span class="logo-text-bold">BIG DATA PE</span>
+</div>
+<div class="flex flex-col">
+<span class="logo-text-light">Governo de Pernambuco</span>
+</div>
+</div>
+<div class="header-title">
+                PCAD 2.0
+            </div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<h1 class="page-title">Introdução ao Pipeline de Dados</h1>
+<div class="content-layout">
+<!-- Coluna Esquerda: Definição -->
+<div class="definition-column">
+<div class="definition-card">
+<h3 class="definition-title">O que é?</h3>
+<p class="definition-text">
+                            A funcionalidade de Pipeline de Dados é responsável por viabilizar novas formas de exploração e análise de dados no Big Data PE.
+                        </p>
+<p class="definition-text" style="margin-top: 20px;">
+                            Ela permite a automação de fluxos de dados, conectando a ingestão, processamento e disponibilização em um ciclo contínuo e gerenciável.
+                        </p>
+<i class="fas fa-network-wired card-decoration"></i>
+</div>
+</div>
+<!-- Coluna Direita: Benefícios -->
+<div class="benefits-column">
+<!-- Benefício 1 -->
+<div class="benefit-card card-blue">
+<div class="benefit-icon icon-blue">
+<i class="fas fa-sync-alt"></i>
+</div>
+<h4 class="benefit-title">Carregamento Contínuo</h4>
+<p class="benefit-desc">Facilita o carregamento automático e recorrente de novos dados, mantendo as bases sempre atualizadas sem intervenção manual constante.</p>
+</div>
+<!-- Benefício 2 -->
+<div class="benefit-card card-green">
+<div class="benefit-icon icon-green">
+<i class="fas fa-project-diagram"></i>
+</div>
+<h4 class="benefit-title">Integração de Fontes</h4>
+<p class="benefit-desc">Integra diferentes fontes de dados em um único fluxo coerente, permitindo cruzar informações de sistemas distintos com facilidade.</p>
+</div>
+<!-- Benefício 3 -->
+<div class="benefit-card card-orange">
+<div class="benefit-icon icon-orange">
+<i class="fas fa-check-circle"></i>
+</div>
+<h4 class="benefit-title">Preparação Imediata</h4>
+<p class="benefit-desc">Prepara e trata os dados automaticamente para uso imediato em dashboards, análises avançadas e tomada de decisão.</p>
+</div>
+<!-- Benefício 4 -->
+<div class="benefit-card card-red">
+<div class="benefit-icon icon-red">
+<i class="fas fa-tachometer-alt"></i>
+</div>
+<h4 class="benefit-title">Agilidade e Escala</h4>
+<p class="benefit-desc">Promove agilidade no desenvolvimento de produtos de dados e escalabilidade para atender demandas crescentes do governo.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="footer-info">
+<p>Pipeline de Dados | Big Data PE v2.0</p>
+<p>02/2026</p>
+</div>
+<!-- Footer Strip -->
+<div class="footer-strip">
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+</div>
+</div>
+</body>
+</html>

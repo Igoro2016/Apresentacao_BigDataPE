@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>Fluxo Completo do Pipeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            background-color: #F7FAFC;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-sizing: border-box;
+            background-image: url("https://page.gensparksite.com/slides_images/020c795e10a55e0d2410d5451b759c4d.png");
+        }
+
+        /* Header Institucional */
+        .header-bar {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: #162347;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        .header-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text-bold {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text-light {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .header-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: #FFD100;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 60px;
+        }
+
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #162347;
+            margin-bottom: 30px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 6px solid #E87722;
+        }
+
+        /* Fluxo Horizontal */
+        .flow-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            margin-bottom: 40px;
+            padding: 0 10px;
+        }
+
+        /* Linha conectora */
+        .flow-line {
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 4px;
+            background-color: #E2E8F0;
+            z-index: 0;
+        }
+
+        .step-item {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 130px;
+            text-align: center;
+        }
+
+        .step-icon-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: white;
+            border: 4px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .step-item:hover .step-icon-circle {
+            transform: translateY(-5px);
+        }
+
+        .step-label {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: #2D3748;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .step-desc {
+            font-size: 11px;
+            color: #718096;
+            line-height: 1.3;
+        }
+
+        /* Cores dos Passos */
+        .step-1 { border-color: #162347; color: #162347; } /* Navy */
+        .step-2 { border-color: #0095DA; color: #0095DA; } /* Blue */
+        .step-3 { border-color: #E87722; color: #E87722; } /* Orange */
+        .step-4 { border-color: #FFD100; color: #D69E00; } /* Yellow (darkened for text) */
+        .step-5 { border-color: #009B3A; color: #009B3A; } /* Green */
+        .step-6 { border-color: #C8102E; color: #C8102E; } /* Red */
+        .step-7 { border-color: #6B46C1; color: #6B46C1; } /* Purple */
+
+        /* Setas entre passos */
+        .arrow-connector {
+            position: absolute;
+            top: 32px;
+            right: -50%;
+            font-size: 18px;
+            color: #CBD5E0;
+            z-index: 0;
+        }
+
+        /* Seção de Papéis */
+        .roles-section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            color: #4A5568;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .roles-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            height: 180px;
+        }
+
+        .role-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-bottom: 4px solid;
+        }
+
+        .role-blue { border-bottom-color: #0095DA; }
+        .role-orange { border-bottom-color: #E87722; }
+        .role-navy { border-bottom-color: #162347; }
+
+        .role-icon {
+            min-width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .bg-blue { background-color: #0095DA; }
+        .bg-orange { background-color: #E87722; }
+        .bg-navy { background-color: #162347; }
+
+        .role-content h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: #2D3748;
+            margin: 0 0 5px 0;
+        }
+
+        .role-content p {
+            font-size: 13px;
+            color: #718096;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .role-responsibilities {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .resp-tag {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background-color: #F7FAFC;
+            color: #4A5568;
+            border: 1px solid #E2E8F0;
+            font-weight: 500;
+        }
+
+        /* Rodapé com barra colorida */
+        .footer-strip {
+            height: 8px;
+            display: flex;
+            width: 100%;
+        }
+
+        .strip-segment { flex: 1; }
+        .color-blue { background-color: #0095DA; }
+        .color-yellow { background-color: #FFD100; }
+        .color-green { background-color: #009B3A; }
+        .color-red { background-color: #C8102E; }
+
+        .footer-info {
+            height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: white;
+            font-size: 12px;
+            color: #718096;
+            border-top: 1px solid #E2E8F0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header-bar">
+<div class="header-logo-area">
+<div class="flex flex-col border-r border-blue-400 pr-4 mr-4">
+<span class="logo-text-bold">BIG DATA PE</span>
+</div>
+<div class="flex flex-col">
+<span class="logo-text-light">Governo de Pernambuco</span>
+</div>
+</div>
+<div class="header-title">
+                PCAD 2.0
+            </div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<h1 class="page-title">Fluxo Completo do Pipeline</h1>
+<!-- Diagrama de Fluxo -->
+<div class="flow-container">
+<div class="flow-line"></div>
+<!-- Step 1 -->
+<div class="step-item">
+<div class="step-icon-circle step-1 bg-white">
+<i class="fas fa-code"></i>
+</div>
+<div class="step-label">Desenvolvimento</div>
+<div class="step-desc">JupyterHub<br/>Scripts Python</div>
+</div>
+<!-- Step 2 -->
+<div class="step-item">
+<div class="step-icon-circle step-2 bg-white">
+<i class="fas fa-code-branch"></i>
+</div>
+<div class="step-label">Versionamento</div>
+<div class="step-desc">Controle de<br/>Código</div>
+</div>
+<!-- Step 3 -->
+<div class="step-item">
+<div class="step-icon-circle step-3 bg-white">
+<i class="fas fa-calendar-alt"></i>
+</div>
+<div class="step-label">Agendamento</div>
+<div class="step-desc">Configuração<br/>de Rotinas</div>
+</div>
+<!-- Step 4 -->
+<div class="step-item">
+<div class="step-icon-circle step-4 bg-white">
+<i class="fas fa-cogs"></i>
+</div>
+<div class="step-label">Execução</div>
+<div class="step-desc">Processamento<br/>Automático</div>
+</div>
+<!-- Step 5 -->
+<div class="step-item">
+<div class="step-icon-circle step-5 bg-white">
+<i class="fas fa-database"></i>
+</div>
+<div class="step-label">Ingestão</div>
+<div class="step-desc">Atualização<br/>de Dados</div>
+</div>
+<!-- Step 6 -->
+<div class="step-item">
+<div class="step-icon-circle step-6 bg-white">
+<i class="fas fa-chart-line"></i>
+</div>
+<div class="step-label">Monitoramento</div>
+<div class="step-desc">Auditoria &amp;<br/>Performance</div>
+</div>
+<!-- Step 7 -->
+<div class="step-item">
+<div class="step-icon-circle step-7 bg-white">
+<i class="fas fa-share-square"></i>
+</div>
+<div class="step-label">Publicação</div>
+<div class="step-desc">Disponível para<br/>Analytics</div>
+</div>
+</div>
+<!-- Seção de Papéis -->
+<div>
+<h3 class="roles-section-title">Papéis e Responsabilidades</h3>
+<div class="roles-container">
+<!-- Role: Usuário Comum -->
+<div class="role-card role-blue">
+<div class="role-icon bg-blue">
+<i class="fas fa-user"></i>
+</div>
+<div class="role-content">
+<h4>Usuário Comum</h4>
+<p>Foco operacional na criação e manutenção de rotinas de dados.</p>
+<div class="role-responsibilities">
+<span class="resp-tag">Desenvolver Scripts</span>
+<span class="resp-tag">Agendar Pipelines</span>
+<span class="resp-tag">Monitorar Próprias Execuções</span>
+</div>
+</div>
+</div>
+<!-- Role: Controlador -->
+<div class="role-card role-orange">
+<div class="role-icon bg-orange">
+<i class="fas fa-user-tie"></i>
+</div>
+<div class="role-content">
+<h4>Usuário Controlador</h4>
+<p>Gestão tática da equipe e controle de acessos aos recursos.</p>
+<div class="role-responsibilities">
+<span class="resp-tag">Autorizar Acessos</span>
+<span class="resp-tag">Revogar Permissões</span>
+<span class="resp-tag">Gestão de Equipe</span>
+</div>
+</div>
+</div>
+<!-- Role: Superusuário -->
+<div class="role-card role-navy">
+<div class="role-icon bg-navy">
+<i class="fas fa-user-shield"></i>
+</div>
+<div class="role-content">
+<h4>Superusuário</h4>
+<p>Governança estratégica, administração da plataforma e segurança.</p>
+<div class="role-responsibilities">
+<span class="resp-tag">Auditoria Geral</span>
+<span class="resp-tag">Configurar Rede</span>
+<span class="resp-tag">Gestão de Ingestão</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="footer-info">
+<p>Pipeline de Dados | Big Data PE v2.0</p>
+<p>02/2026</p>
+</div>
+<!-- Footer Strip -->
+<div class="footer-strip">
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+</div>
+</div>
+</body>
+</html>

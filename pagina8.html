@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>Ingestão de Dados - Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            background-color: #F7FAFC;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-sizing: border-box;
+            background-image: url("https://page.gensparksite.com/slides_images/020c795e10a55e0d2410d5451b759c4d.png");
+        }
+
+        /* Header Institucional */
+        .header-bar {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: #162347;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        .header-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text-bold {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text-light {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .header-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: #FFD100;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 60px;
+        }
+
+        .title-area {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #162347;
+            position: relative;
+            padding-left: 20px;
+            border-left: 6px solid #E87722;
+            margin: 0;
+        }
+
+        .admin-badge {
+            background-color: #C8102E;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            margin-left: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .content-layout {
+            display: flex;
+            gap: 40px;
+            height: 100%;
+        }
+
+        /* Coluna Esquerda: Restrição */
+        .restriction-column {
+            flex: 0 0 30%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .restriction-card {
+            background-color: #162347;
+            color: white;
+            border-radius: 12px;
+            padding: 40px 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            border-top: 6px solid #C8102E;
+        }
+
+        .lock-icon {
+            font-size: 80px;
+            color: #E87722;
+            margin-bottom: 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .restriction-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: #FFD100;
+            margin-bottom: 15px;
+        }
+
+        .restriction-desc {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #CBD5E0;
+        }
+
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        /* Coluna Direita: Funcionalidades */
+        .features-column {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-auto-rows: min-content;
+            gap: 20px;
+            align-content: start;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 4px solid #0095DA;
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateX(5px);
+        }
+
+        .feature-icon-box {
+            min-width: 50px;
+            height: 50px;
+            background-color: #EBF8FF;
+            color: #0095DA;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+
+        .feature-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: #2D3748;
+            margin: 0 0 5px 0;
+        }
+
+        .feature-content p {
+            font-size: 14px;
+            color: #718096;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Destaque para o card de auditoria */
+        .audit-card {
+            grid-column: span 2;
+            border-left-color: #E87722;
+            background-color: #FFFBF7;
+        }
+
+        .audit-card .feature-icon-box {
+            background-color: #FEEBC8;
+            color: #E87722;
+        }
+
+        /* Rodapé com barra colorida */
+        .footer-strip {
+            height: 8px;
+            display: flex;
+            width: 100%;
+        }
+
+        .strip-segment { flex: 1; }
+        .color-blue { background-color: #0095DA; }
+        .color-yellow { background-color: #FFD100; }
+        .color-green { background-color: #009B3A; }
+        .color-red { background-color: #C8102E; }
+
+        .footer-info {
+            height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: white;
+            font-size: 12px;
+            color: #718096;
+            border-top: 1px solid #E2E8F0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header-bar">
+<div class="header-logo-area">
+<div class="flex flex-col border-r border-blue-400 pr-4 mr-4">
+<span class="logo-text-bold">BIG DATA PE</span>
+</div>
+<div class="flex flex-col">
+<span class="logo-text-light">Governo de Pernambuco</span>
+</div>
+</div>
+<div class="header-title">
+                PCAD 2.0
+            </div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<div class="title-area">
+<h1 class="page-title">Ingestão de Dados</h1>
+<span class="admin-badge">ADMIN</span>
+</div>
+<div class="content-layout">
+<!-- Coluna Esquerda: Restrição -->
+<div class="restriction-column">
+<div class="restriction-card">
+<div class="bg-pattern"></div>
+<div class="lock-icon">
+<i class="fas fa-user-lock"></i>
+</div>
+<h3 class="restriction-title">Acesso Restrito</h3>
+<p class="restriction-desc">
+                            Esta funcionalidade é visível e operável exclusivamente por usuários com perfil <strong>Superusuário</strong>.
+                        </p>
+<div class="mt-8 w-full border-t border-gray-600 pt-6">
+<p class="text-sm text-gray-400 uppercase tracking-widest font-bold mb-2">Permissões</p>
+<div class="flex items-center justify-center space-x-2 text-yellow-400">
+<i class="fas fa-key"></i>
+<span class="text-white font-medium">Controle Total</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Coluna Direita: Funcionalidades -->
+<div class="features-column">
+<!-- Feature 1 -->
+<div class="feature-card">
+<div class="feature-icon-box">
+<i class="fas fa-eye"></i>
+</div>
+<div class="feature-content">
+<h3>Visualização de Ingestões</h3>
+<p>Painel completo exibindo todas as ingestões de dados realizadas através das pipelines cadastradas.</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="feature-card">
+<div class="feature-icon-box">
+<i class="fas fa-database"></i>
+</div>
+<div class="feature-content">
+<h3>Conjuntos Impactados</h3>
+<p>Identificação clara de quais conjuntos de dados foram criados ou atualizados por cada execução.</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="feature-card">
+<div class="feature-icon-box">
+<i class="fas fa-file-code"></i>
+</div>
+<div class="feature-content">
+<h3>Arquivos Responsáveis</h3>
+<p>Rastreabilidade do script Python e do arquivo de origem que gerou a ingestão dos dados.</p>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="feature-card">
+<div class="feature-icon-box">
+<i class="fas fa-link"></i>
+</div>
+<div class="feature-content">
+<h3>Vinculação de Pipelines</h3>
+<p>Conexão automática entre a rotina de execução (pipeline) e o metadado do conjunto de dados.</p>
+</div>
+</div>
+<!-- Feature 5 (Full Width) -->
+<div class="feature-card audit-card">
+<div class="feature-icon-box">
+<i class="fas fa-clipboard-check"></i>
+</div>
+<div class="feature-content">
+<h3>Auditoria e Evidências</h3>
+<p>Registro detalhado de logs de execução, data/hora, usuário responsável e status de sucesso/falha para fins de governança e auditoria de dados.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="footer-info">
+<p>Pipeline de Dados | Big Data PE v2.0</p>
+<p>02/2026</p>
+</div>
+<!-- Footer Strip -->
+<div class="footer-strip">
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+</div>
+</div>
+</body>
+</html>

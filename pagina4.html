@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>Perfis de Usuários - Pipeline de Dados</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            background-color: #F7FAFC;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-sizing: border-box;
+            background-image: url("https://page.gensparksite.com/slides_images/020c795e10a55e0d2410d5451b759c4d.png");
+        }
+
+        /* Header Institucional */
+        .header-bar {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: #162347;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        .header-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text-bold {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text-light {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .header-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: #FFD100;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 60px;
+        }
+
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #162347;
+            margin-bottom: 30px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 6px solid #E87722;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex: 1;
+            align-items: stretch;
+            margin-bottom: 10px;
+        }
+
+        .profile-card {
+            flex: 1;
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Solid colors replacing gradients for export compatibility */
+        .card-common {
+            background-color: #4299E1; /* Azul Claro */
+            border-top: 8px solid #90CDF4;
+        }
+
+        .card-controller {
+            background-color: #2B6CB0; /* Azul Médio */
+            border-top: 8px solid #63B3ED;
+        }
+
+        .card-superuser {
+            background-color: #1A365D; /* Azul Escuro Institucional */
+            border-top: 8px solid #E87722; /* Laranja destaque */
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 32px;
+            backdrop-filter: blur(5px);
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .permissions-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            flex: 1;
+        }
+
+        .permissions-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .permissions-list li i {
+            margin-right: 12px;
+            margin-top: 4px;
+            font-size: 14px;
+            color: #FFD100; /* Check amarelo */
+        }
+
+        .permissions-list li span {
+            flex: 1;
+        }
+
+        .card-bg-icon {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 180px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        /* Rodapé com barra colorida */
+        .footer-strip {
+            height: 8px;
+            display: flex;
+            width: 100%;
+        }
+
+        .strip-segment { flex: 1; }
+        .color-blue { background-color: #0095DA; }
+        .color-yellow { background-color: #FFD100; }
+        .color-green { background-color: #009B3A; }
+        .color-red { background-color: #C8102E; }
+
+        .footer-info {
+            height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: white;
+            font-size: 12px;
+            color: #718096;
+            border-top: 1px solid #E2E8F0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header-bar">
+<div class="header-logo-area">
+<div class="flex flex-col border-r border-blue-400 pr-4 mr-4">
+<span class="logo-text-bold">BIG DATA PE</span>
+</div>
+<div class="flex flex-col">
+<span class="logo-text-light">Governo de Pernambuco</span>
+</div>
+</div>
+<div class="header-title">
+            PCAD 2.0
+        </div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<h1 class="page-title">Perfis de Usuários</h1>
+<div class="cards-container">
+<!-- Usuário Comum -->
+<div class="profile-card card-common">
+<div class="icon-wrapper">
+<i class="fas fa-user"></i>
+</div>
+<h3 class="card-title">Usuário Comum</h3>
+<ul class="permissions-list">
+<li>
+<i class="fas fa-check-circle"></i>
+<span>Acesso às pipelines de dados</span>
+</li>
+<li>
+<i class="fas fa-check-circle"></i>
+<span>Realizar novos agendamentos</span>
+</li>
+<li>
+<i class="fas fa-check-circle"></i>
+<span>Visualizar listagem de seus agendamentos</span>
+</li>
+<li>
+<i class="fas fa-check-circle"></i>
+<span>Editar e excluir agendamentos ativos</span>
+</li>
+<li>
+<i class="fas fa-check-circle"></i>
+<span>Executar agendamentos imediatamente</span>
+</li>
+</ul>
+<i class="fas fa-user card-bg-icon"></i>
+</div>
+<!-- Usuário Controlador -->
+<div class="profile-card card-controller">
+<div class="icon-wrapper">
+<i class="fas fa-user-shield"></i>
+</div>
+<h3 class="card-title">Usuário Controlador</h3>
+<ul class="permissions-list">
+<li>
+<i class="fas fa-check-double"></i>
+<span><strong>Todas as permissões</strong> do Usuário Comum</span>
+</li>
+<li>
+<i class="fas fa-check-circle"></i>
+<span>Autorizar o acesso de novos usuários às pipelines</span>
+</li>
+<li>
+<i class="fas fa-check-circle"></i>
+<span>Remover acesso de usuários existentes</span>
+</li>
+<li>
+<i class="fas fa-check-circle"></i>
+<span>Gestão intermediária de permissões</span>
+</li>
+</ul>
+<i class="fas fa-user-shield card-bg-icon"></i>
+</div>
+<!-- Superusuário -->
+<div class="profile-card card-superuser">
+<div class="icon-wrapper">
+<i class="fas fa-user-cog"></i>
+</div>
+<h3 class="card-title">Superusuário</h3>
+<ul class="permissions-list">
+<li>
+<i class="fas fa-check-double"></i>
+<span><strong>Permissões totais</strong> sobre a funcionalidade</span>
+</li>
+<li>
+<i class="fas fa-check-circle"></i>
+<span>Acesso exclusivo à aba <strong>Ingestão</strong></span>
+</li>
+<li>
+<i class="fas fa-check-circle"></i>
+<span>Acesso exclusivo à aba <strong>Consumo</strong></span>
+</li>
+<li>
+<i class="fas fa-check-circle"></i>
+<span>Acesso à aba de gerenciamento de <strong>Pipelines</strong></span>
+</li>
+<li>
+<i class="fas fa-check-circle"></i>
+<span>Configuração global de acessos e sistema</span>
+</li>
+</ul>
+<i class="fas fa-cogs card-bg-icon"></i>
+</div>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="footer-info">
+<p>Pipeline de Dados | Big Data PE v2.0</p>
+<p>02/2026</p>
+</div>
+<!-- Footer Strip -->
+<div class="footer-strip">
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+</div>
+</div>
+</body>
+</html>

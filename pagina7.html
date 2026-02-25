@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>Agendamento de Pipelines - Big Data PE</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            background-color: #F7FAFC;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-sizing: border-box;
+            background-image: url("https://page.gensparksite.com/slides_images/020c795e10a55e0d2410d5451b759c4d.png");
+        }
+
+        /* Header Institucional */
+        .header-bar {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: #162347;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        .header-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text-bold {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text-light {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .header-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: #FFD100;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 60px;
+        }
+
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #162347;
+            margin-bottom: 30px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 6px solid #E87722;
+        }
+
+        /* Grid Layout 2x2 */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 25px;
+            height: 100%;
+        }
+
+        .action-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px 30px;
+            display: flex;
+            align-items: flex-start;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-left: 8px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Cores dos Cards */
+        .card-list { border-left-color: #009B3A; }   /* Verde */
+        .card-create { border-left-color: #0095DA; } /* Azul */
+        .card-edit { border-left-color: #E87722; }   /* Laranja */
+        .card-delete { border-left-color: #C8102E; } /* Vermelho */
+
+        /* Ícones */
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-right: 25px;
+            flex-shrink: 0;
+        }
+
+        .icon-list { background-color: rgba(0, 155, 58, 0.1); color: #009B3A; }
+        .icon-create { background-color: rgba(0, 149, 218, 0.1); color: #0095DA; }
+        .icon-edit { background-color: rgba(232, 119, 34, 0.1); color: #E87722; }
+        .icon-delete { background-color: rgba(200, 16, 46, 0.1); color: #C8102E; }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: #2D3748;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .card-text {
+            font-family: 'Roboto', sans-serif;
+            font-size: 15px;
+            color: #718096;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .card-watermark {
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            font-size: 120px;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        /* Rodapé com barra colorida */
+        .footer-strip {
+            height: 8px;
+            display: flex;
+            width: 100%;
+        }
+
+        .strip-segment { flex: 1; }
+        .color-blue { background-color: #0095DA; }
+        .color-yellow { background-color: #FFD100; }
+        .color-green { background-color: #009B3A; }
+        .color-red { background-color: #C8102E; }
+
+        .footer-info {
+            height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: white;
+            font-size: 12px;
+            color: #718096;
+            border-top: 1px solid #E2E8F0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header-bar">
+<div class="header-logo-area">
+<div class="flex flex-col border-r border-blue-400 pr-4 mr-4">
+<span class="logo-text-bold">BIG DATA PE</span>
+</div>
+<div class="flex flex-col">
+<span class="logo-text-light">Governo de Pernambuco</span>
+</div>
+</div>
+<div class="header-title">
+                PCAD 2.0
+            </div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<h1 class="page-title">Agendamento de Pipelines</h1>
+<div class="cards-grid">
+<!-- Card 1: Listagem (Verde) -->
+<div class="action-card card-list">
+<div class="icon-box icon-list">
+<i class="fas fa-list-ul"></i>
+</div>
+<div class="card-content">
+<h3 class="card-title">Listagem de Agendamentos</h3>
+<p class="card-text">
+                            Visualização completa de todos os agendamentos cadastrados. Itens destacados em <strong>vermelho</strong> indicam configurações incompletas ou pendentes de validação.
+                        </p>
+</div>
+<i class="fas fa-list-ul card-watermark"></i>
+</div>
+<!-- Card 2: Criar (Azul) -->
+<div class="action-card card-create">
+<div class="icon-box icon-create">
+<i class="fas fa-plus-circle"></i>
+</div>
+<div class="card-content">
+<h3 class="card-title">Criar Agendamento</h3>
+<p class="card-text">
+                            Processo simplificado em 3 etapas: Definição de atributos gerais, seleção do arquivo de script (volume JupyterHub) e configuração de periodicidade/horário.
+                        </p>
+</div>
+<i class="fas fa-plus-circle card-watermark"></i>
+</div>
+<!-- Card 3: Editar (Laranja) -->
+<div class="action-card card-edit">
+<div class="icon-box icon-edit">
+<i class="fas fa-edit"></i>
+</div>
+<div class="card-content">
+<h3 class="card-title">Editar e Executar</h3>
+<p class="card-text">
+                            Permite alterar o script vinculado, ajustar a frequência, desativar temporariamente o agendamento ou forçar uma <strong>execução imediata</strong> (botão play).
+                        </p>
+</div>
+<i class="fas fa-edit card-watermark"></i>
+</div>
+<!-- Card 4: Excluir (Vermelho) -->
+<div class="action-card card-delete">
+<div class="icon-box icon-delete">
+<i class="fas fa-trash-alt"></i>
+</div>
+<div class="card-content">
+<h3 class="card-title">Excluir Agendamento</h3>
+<p class="card-text">
+                            Remoção de rotinas obsoletas com verificação de segurança. O sistema exige a confirmação do nome exato da pipeline para concluir a exclusão.
+                        </p>
+</div>
+<i class="fas fa-trash-alt card-watermark"></i>
+</div>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="footer-info">
+<p>Pipeline de Dados | Big Data PE v2.0</p>
+<p>02/2026</p>
+</div>
+<!-- Footer Strip -->
+<div class="footer-strip">
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+<div class="strip-segment color-blue"></div>
+<div class="strip-segment color-yellow"></div>
+<div class="strip-segment color-red"></div>
+<div class="strip-segment color-green"></div>
+</div>
+</div>
+</body>
+</html>
